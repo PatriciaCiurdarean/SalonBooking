@@ -1,0 +1,87 @@
+﻿@page
+@model SalonBooking.Pages.Appointments.CreateModel
+
+<div class="container">
+    <h1 class="my-4" style="color: #d63384;"><i class="bi bi-calendar-heart"></i> Rezervă o programare</h1>
+
+    <div class="row">
+        <div class="col-md-8">
+            <form method="post">
+                <div class="card shadow-sm p-4" style="border-radius: 15px; border-left: 5px solid #d63384;">
+                    @* erorile de validare care nu sunt legate de un câmp anume *@
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label fw-bold">Confirmă Email-ul tău</label>
+                        <select asp-for="Appointment.ClientID" class="form-control" asp-items="ViewBag.ClientID"></select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label fw-bold">Alege Stilistul</label>
+                        <select asp-for="Appointment.StylistID" class="form-control" asp-items="ViewBag.StylistID">
+                            <option value="">-- Selectează un stilist --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Appointment.AppointmentDate" class="control-label fw-bold">Data și Ora (Program: 08:00 - 20:00)</label>
+                        <input asp-for="Appointment.AppointmentDate" class="form-control" type="datetime-local" step="1800" />
+                        @* afisam erori pt stilist ocupat sau ora gresita *@
+                        <span asp-validation-for="Appointment.AppointmentDate" class="text-danger"></span>
+                    </div>
+
+                    <h5 class="mt-4 mb-3" style="color: #d63384;">Servicii disponibile pentru specializarea stilistului:</h5>
+                    <div id="servicesSection" class="row bg-light p-3 rounded border">
+                        @foreach (var service in Model.AssignedServiceDataList)
+                        {
+                            <div class="col-md-6 mb-2 service-item" data-category="@service.Category">
+                                <div class="form-check">
+                                    <input class="form-check-input service-checkbox" type="checkbox" name="selectedServices" value="@service.ServiceID" />
+                                    <label class="form-check-label">@service.Name</label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="mt-4">
+                        <input type="submit" value="Finalizează Rezervarea" class="btn text-white w-100" style="background-color: #d63384;" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+            $('#Appointment_StylistID').change(function () {
+                var selectedText = $(this).find('option:selected').text();
+                var specialization = "";
+                var regExp = /\(([^)]+)\)/;
+                var matches = regExp.exec(selectedText);
+
+                if (matches && matches.length > 1) {
+                    specialization = matches[1].trim();
+                }
+
+                if (specialization !== "") {
+                    $('.service-item').each(function () {
+                        var serviceCategory = $(this).data('category');
+                        if (serviceCategory === specialization) {
+                            $(this).fadeIn();
+                        } else {
+                            $(this).fadeOut();
+                            $(this).find('.service-checkbox').prop('checked', false);
+                        }
+                    });
+                } else {
+                    $('.service-item').fadeIn();
+                }
+            });
+        });
+    </script>
+}

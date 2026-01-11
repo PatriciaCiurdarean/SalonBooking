@@ -1,0 +1,75 @@
+﻿@page
+@model SalonBooking.Pages.Services.IndexModel
+
+@{
+    ViewData["Title"] = "Meniul de Servicii";
+}
+
+<div class="container">
+    <h1 class="my-4" style="color: #d63384; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        <i class="bi bi-card-checklist"></i> Meniul de Servicii
+    </h1>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <p>
+            <a asp-page="Create" class="btn" style="background-color: #f8bbd0; color: #d63384; border: 1px solid #d63384; font-weight: 500;">
+                <i class="bi bi-plus-circle"></i> Adaugă Serviciu Nou
+            </a>
+        </p>
+    }
+
+    <div class="card shadow-sm border-0" style="border-radius: 15px; overflow: hidden;">
+        <table class="table table-hover mb-0">
+            <thead style="background-color: #f8bbd0; color: #d63384;">
+                <tr>
+                    <th class="py-3">@Html.DisplayNameFor(model => model.Service[0].Category)</th>
+                    <th class="py-3">@Html.DisplayNameFor(model => model.Service[0].Name)</th>
+                    <th class="py-3">@Html.DisplayNameFor(model => model.Service[0].Price)</th>
+                    <th class="py-3">@Html.DisplayNameFor(model => model.Service[0].Duration)</th>
+                    <th class="py-3 text-center">Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Service.OrderBy(s => s.Category))
+                {
+                    <tr>
+                        <td class="align-middle">
+                            <span class="badge rounded-pill" style="background-color: #fff5f8; color: #6c757d; border: 1px solid #f8bbd0; padding: 8px 12px;">
+                                @Html.DisplayFor(modelItem => item.Category)
+                            </span>
+                        </td>
+                        <td class="align-middle fw-bold">
+                            @Html.DisplayFor(modelItem => item.Name)
+                        </td>
+                        <td class="align-middle fw-bold" style="color: #d63384;">
+                            @item.Price RON
+                        </td>
+                        <td class="align-middle">
+                            <i class="bi bi-clock"></i> @item.Duration min
+                        </td>
+                        <td class="align-middle text-center">
+                            <div class="btn-group" role="group">
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-secondary mx-1" title="Modifică">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                }
+                                <a asp-page="./Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info mx-1" title="Detalii">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-page="./Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger mx-1" title="Șterge">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4" style="color: #d63384;">Bine ai venit la Glamour Salon!</h1>
+    <p class="lead">Frumusețea ta este prioritatea noastră.</p>
+
+    <div style="margin: 40px 0;">
+        <a asp-page="/Appointments/Create" class="btn btn-lg" style="background-color: #f8bbd0; border: 2px solid #d63384; color: #d63384; font-weight: bold; padding: 15px 40px;">
+            FĂ-ȚI O PROGRAMARE ACUM
+        </a>
+    </div>
+
+    <div class="container mt-5" style="background-color: #fff5f8; padding: 30px; border-radius: 15px;">
+        <h3>Cum funcționează aplicația?</h3>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <i class="bi bi-person-heart" style="font-size: 2rem; color: #d63384;"></i>
+                <h5>1. Alege Stilistul</h5>
+                <p>Avem experți pentru fiecare nevoie: de la coafură la machiaj și manichiură.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="bi bi-scissors" style="font-size: 2rem; color: #d63384;"></i>
+                <h5>2. Alege Serviciile</h5>
+                <p>Poți bifa unul sau mai multe servicii (tuns, vopsit, styling) în aceeași sesiune.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="bi bi-calendar-check" style="font-size: 2rem; color: #d63384;"></i>
+                <h5>3. Confirmă Data</h5>
+                <p>Alege ziua și ora care ți se potrivesc și te așteptăm la salon!</p>
+            </div>
+        </div>
+    </div>
+</div>
